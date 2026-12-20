@@ -1,0 +1,244 @@
+:root {
+  --bg1: #e3f4e8;
+  --bg2: #f6f8f6;
+  --card: #ffffff;
+  --text: #17261c;
+  --muted: #667a6c;
+  --line: #d6e2d9;
+  --green: #1b8a3c;
+  --green-d: #146b2e;
+  --red: #d13b3b;
+  --red-d: #a82b2b;
+  --head: #14572a;
+  --row-alt: #f3f8f4;
+  --row-hover: #e3f4e8;
+  --shadow: 0 10px 30px rgba(20, 87, 42, 0.15);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg1: #0f1d14;
+    --bg2: #141a16;
+    --card: #1c2820;
+    --text: #e8f1ea;
+    --muted: #93a99a;
+    --line: #2f4136;
+    --green: #35b35a;
+    --green-d: #2a9549;
+    --red: #e46a6a;
+    --red-d: #cf4f4f;
+    --head: #1f6a36;
+    --row-alt: #202e25;
+    --row-hover: #274034;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--bg1), var(--bg2) 60%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  padding: 32px 16px;
+}
+
+/* Main card */
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 18px;
+  border-top: 6px solid var(--green);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 30px;
+  letter-spacing: -0.5px;
+  color: var(--green);
+}
+h1::before {
+  content: "🎌 ";
+}
+.sub {
+  color: var(--muted);
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+/* Form */
+input,
+select {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(27, 138, 60, 0.18);
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+button:hover {
+  background: var(--green-d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(27, 138, 60, 0.3);
+}
+button:active {
+  transform: translateY(0);
+}
+button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+button.del {
+  background: var(--red);
+}
+button.del:hover {
+  background: var(--red-d);
+  box-shadow: 0 6px 14px rgba(209, 59, 59, 0.3);
+}
+button.cancel {
+  background: var(--muted);
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.err {
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 20px;
+  margin: 0 0 8px;
+}
+
+/* Table */
+.scroll {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+th,
+td {
+  text-align: left;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: var(--head);
+  color: #fff;
+  font-weight: 600;
+}
+tbody tr:nth-child(even) {
+  background: var(--row-alt);
+}
+tbody tr {
+  transition: background 0.15s;
+}
+tbody tr:hover {
+  background: var(--row-hover);
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+td.act {
+  white-space: nowrap;
+}
+td.act button {
+  padding: 8px 14px;
+  margin-right: 6px;
+  font-size: 14px;
+}
+td.act button:first-child::before {
+  content: "✎ ";
+}
+td.act button.del::before {
+  content: "🗑 ";
+}
+.empty {
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Confirm box (only used by the custom confirm version) */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 25, 15, 0.55);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+.overlay.show {
+  display: flex;
+}
+.dialog {
+  background: var(--card);
+  color: var(--text);
+  border-radius: 16px;
+  border-top: 5px solid var(--green);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  max-width: 400px;
+  width: 100%;
+  animation: pop 0.2s ease-out;
+}
+.dialog h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+.dialog p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

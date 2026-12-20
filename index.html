@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anime Accessories Shop – JavaScript CRUD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Anime Accessories Shop</h1>
+  <p class="sub">Insert, update and delete anime accessories for sale.</p>
+
+  <input type="number" id="productId" placeholder="Product ID">
+  <input type="text" id="name" placeholder="Product Name">
+  <input type="number" id="price" placeholder="Price ($)" step="0.01" min="0">
+  <select id="category">
+    <option value="">Select Category</option>
+    <option>Keychain</option>
+    <option>Figure</option>
+    <option>Poster</option>
+    <option>Clothing</option>
+    <option>Cosplay</option>
+  </select>
+  <p class="err" id="error"></p>
+  <div class="row">
+    <button id="addBtn" onclick="addProduct()">Add Product</button>
+    <button id="updateBtn" onclick="updateProduct()" style="display:none">Update Product</button>
+    <button id="cancelBtn" class="cancel" onclick="resetForm()" style="display:none">Cancel</button>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Price</th><th>Category</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
